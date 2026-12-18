@@ -53,20 +53,64 @@ class EmployeeAPI(BaseHTTPRequestHandler):
             return False
         return username == USERNAME and password == PASSWORD
     
+     # B1. get all employees data
     def do_GET(self):
             parsed = urlparse(self.path)
             path = parsed.path.rstrip("/")
             params = parse_qs(parsed.query)
     
             database = load_database()
-            students = database["employees"]
+            employees = database["employees"]
     
             
             if path == "/api/employees": 
-              
-                self.send_json(200, {"success": True, "data": students})
+                # B2 : filter by dept and sort by salary
+                department=params.get("department", [None])[0]
+                salary_sort = params.get("salary_sort", [None])[0]
+                min_salary = params.get("min_salary", [None])[0]
+                
+                if department:
+                    employees = [e for e in employees if e["department"]==department]
+                
+                if salary_sort == "asc":
+                    employees = sorted(employees, key=lambda x: x["salary"])
+                elif salary_sort == "desc":
+                    employees = sorted(employees, key=lambda x: x["salary"], reverse=True)
+                    
+                if min_salary:
+                    employees = [e for e in employees if e["salary"] >= int(min_salary)]
+                                    
+                self.send_json(200, {"success": True, "data": employees})
                 # print(department)
                 return
+            
+            # B4 : Get employee by ID
+            if path.startswith("/api/employees/"):
+                try:
+                    employee_id = int(path.split("/")[-1])
+
+                    for employee in employees:
+                        if employee["id"] == employee_id:
+                            self.send_json(200, {
+                                "success": True,
+                                "data": employee
+                            })
+                            return
+
+                    self.send_json(404, {
+                        "success": False,
+                        "error": "Employee not found"
+                    })
+                    return
+
+                except ValueError:
+                    self.send_json(400, {
+                        "success": False,
+                        "error": "Invalid employee ID"
+                    })
+                    return
+                
+        
     
     
     

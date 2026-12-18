@@ -53,6 +53,21 @@ class EmployeeAPI(BaseHTTPRequestHandler):
             return False
         return username == USERNAME and password == PASSWORD
     
+    def do_GET(self):
+            parsed = urlparse(self.path)
+            path = parsed.path.rstrip("/")
+            params = parse_qs(parsed.query)
+    
+            database = load_database()
+            students = database["employees"]
+    
+            
+            if path == "/api/employees": 
+              
+                self.send_json(200, {"success": True, "data": students})
+                # print(department)
+                return
+    
     
     
 

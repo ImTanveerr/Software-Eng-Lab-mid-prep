@@ -1,0 +1,28 @@
+Option A: Create an orphan branch (independent history)
+# Create a branch without previous commit history
+git switch --orphan new-branch
+
+# Remove all tracked files from the working tree
+git rm -rf .
+
+# Add only your required folder
+git add Folder-C/
+
+# Commit
+git commit -m "Initial commit for Folder-C"
+
+# Push
+git push -u origin new-branch
+
+
+
+
+
+
+Option B: Keep the existing history but remove other folders
+git rm -r Folder-A Folder-B
+
+git add .
+git commit -m "Keep only Folder-C"
+
+git push

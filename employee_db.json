@@ -1,0 +1,7 @@
+{
+    "employees": [
+        {"id": 1, "name": "Rahim", "department": "HR", "designation": "HR Executive", "salary": 50000, "experience": 2},
+        {"id": 2, "name": "Karim", "department": "CREATIVE", "designation": "Creative Designer", "salary": 55000, "experience": 4},
+        {"id": 3, "name": "Hasan", "department": "IT", "designation": "Senior Developer", "salary": 60000, "experience": 6}
+    ]
+}

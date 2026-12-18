@@ -3,7 +3,7 @@ from urllib.parse import urlparse, parse_qs
 import json
 import base64
 
-DATABASE_FILE = "database.json"
+DATABASE_FILE = "employee_db.json"
 API_KEY = "abc123xyz"
 USERNAME = "admin"
 PASSWORD = "12345"

@@ -67,6 +67,7 @@ class StudentAPI(BaseHTTPRequestHandler):
 
         database = load_database()
         students = database["students"]
+        total_students = len(students)
 
         # GET /api/students  (+ optional ?department= &semester=)
         if path == "/api/students": 
@@ -92,7 +93,7 @@ class StudentAPI(BaseHTTPRequestHandler):
         if student_id is not None:
             for student in students:
                 if student["id"] == student_id:
-                    self.send_json(200, {"success": True, "data": student})
+                    self.send_json(200, {"success": True, "data": student, "total_students": total_students})
                     return
             self.send_json(404, {"success": False, "error": "Student not found"})
             return
